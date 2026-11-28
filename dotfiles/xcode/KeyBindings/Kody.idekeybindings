@@ -132,6 +132,7 @@
 		<dict>
 			<key></key>
 			<array>
+				<string>centerSelectionInVisibleArea:</string>
 				<string>transpose:</string>
 				<string>moveToEndOfParagraph:</string>
 			</array>

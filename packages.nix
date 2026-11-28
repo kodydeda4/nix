@@ -122,7 +122,6 @@ in {
     "macs-fan-control"
     "proxy-audio-device"
     "sf-symbols"
-    "steam" # nixpkgs' steam is Linux-only
     "tailscale-app"
     "zen"
   ];

@@ -117,13 +117,13 @@ in {
       done
     '';
 
-  # Default browser: Zen ("zen" = app.zen-browser.zen, a Homebrew cask). Only
-  # runs when it isn't already set, since macOS shows a confirmation dialog
-  # on every change. Runs after `brew bundle`, so Zen is installed by then.
+  # Default browser: Brave ("browser" = com.brave.Browser, from packages.nix).
+  # Only runs when it isn't already set, since macOS shows a confirmation
+  # dialog on every change.
   system.activationScripts.postActivation.text = ''
-    if ! sudo -u kody ${pkgs.defaultbrowser}/bin/defaultbrowser | grep -q '^\* zen$'; then
-      echo "setting Zen as default browser..." >&2
-      sudo -u kody ${pkgs.defaultbrowser}/bin/defaultbrowser zen
+    if ! sudo -u kody ${pkgs.defaultbrowser}/bin/defaultbrowser | grep -q '^\* browser$'; then
+      echo "setting Brave as default browser..." >&2
+      sudo -u kody ${pkgs.defaultbrowser}/bin/defaultbrowser browser
     fi
 
     # Mail and Photos: ⌘0 toggles the sidebar, like Finder. Their prefs live

@@ -384,4 +384,18 @@ in {
       '') ["1" "2" "3" "4" "5" "6" "7" "8" "9"]}
     '';
   };
+
+  # Default browser on Linux: Brave, for links and web pages (xdg-open, apps).
+  # (The Mac's is set in hosts/mac/default.nix.)
+  xdg.mimeApps = lib.mkIf isLinux {
+    enable = true;
+    defaultApplications = lib.genAttrs [
+      "text/html"
+      "application/xhtml+xml"
+      "x-scheme-handler/http"
+      "x-scheme-handler/https"
+      "x-scheme-handler/about"
+      "x-scheme-handler/unknown"
+    ] (_: "brave-browser.desktop");
+  };
 }

@@ -1023,7 +1023,7 @@ local function app(classes, cmd)
 end
 
 hl.bind(MEH .. " + G", app({ "GitHub Desktop", "github-desktop", "GitHubDesktop" }, "github-desktop"))
-hl.bind(MEH .. " + C", app({ "zen-beta" }, "zen-beta"))
+hl.bind(MEH .. " + C", app({ "brave-browser", "Brave-browser" }, "brave"))
 hl.bind(MEH .. " + X", app({ "dev.zed.Zed", "Zed", "zed" }, "zeditor"))
 hl.bind(MEH .. " + T", app({ "com.mitchellh.ghostty" }, terminal))
 hl.bind(MEH .. " + E", app({ "geary", "org.gnome.Geary" }, "geary"))

@@ -112,7 +112,7 @@
 								},
 								"to": [
 									{
-										"shell_command": "~/.config/karabiner/app-toggle.sh app.zen-browser.zen"
+										"shell_command": "~/.config/karabiner/app-toggle.sh com.brave.Browser"
 									}
 								],
 								"type": "basic"

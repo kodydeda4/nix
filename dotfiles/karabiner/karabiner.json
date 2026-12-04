@@ -95,7 +95,7 @@
 								},
 								"to": [
 									{
-										"shell_command": "~/.config/karabiner/app-toggle.sh com.superlogical.rex"
+										"shell_command": "~/.config/karabiner/app-toggle.sh com.mitchellh.ghostty"
 									}
 								],
 								"type": "basic"

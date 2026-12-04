@@ -51,7 +51,7 @@
 						]
 					},
 					{
-						"description": "Hyper + 1 → Open Brave Profile 1",
+						"description": "Hyper + 1 → open / focus / hide Brave profile Personal (brave-profile.js)",
 						"manipulators": [
 							{
 								"from": {
@@ -62,7 +62,7 @@
 								},
 								"to": [
 									{
-										"shell_command": "open -na 'Brave Browser' --args --profile-directory='Default'"
+										"shell_command": "osascript -l JavaScript ~/.config/karabiner/brave-profile.js Default Personal"
 									}
 								],
 								"type": "basic"
@@ -70,7 +70,7 @@
 						]
 					},
 					{
-						"description": "Open Brave Profile 2",
+						"description": "Hyper + 2 → open / focus / hide Brave profile ForesightCares (brave-profile.js)",
 						"manipulators": [
 							{
 								"from": {
@@ -79,7 +79,7 @@
 								},
 								"to": [
 									{
-										"shell_command": "open -na 'Brave Browser' --args --profile-directory='Profile 1'"
+										"shell_command": "osascript -l JavaScript ~/.config/karabiner/brave-profile.js 'Profile 1' ForesightCares"
 									}
 								],
 								"type": "basic"

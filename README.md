@@ -177,7 +177,7 @@ The goal is the same keys everywhere. On the ThinkPad that's done by **keyd**
 | Key next to space | ⌘ | acts as ⌘ (sends Ctrl; Ctrl and Alt are swapped) |
 | ⌘←/→, ⌥←/→ | line start/end, word jump | same (Super is where ⌥ is) |
 | ⌘Tab | app switcher | app switcher |
-| Hyper/Meh + letter | open / focus / hide an app: T Ghostty, C Brave, B Zed, X Xcode, F Figma, M Messages, A Claude, … | same idea: T Ghostty, C Brave, X Zed, M OpenBubbles, A Claude, … |
+| Hyper/Meh + letter | open / focus / hide an app: T Rex, C Brave, B Zed, X Xcode, F Figma, M Messages, A Claude, … | same idea: T Ghostty, C Brave, X Zed, M OpenBubbles, A Claude, … |
 
 So in the GNOME settings and `hyprland.lua`, **"Cmd" is written as Ctrl.**
 

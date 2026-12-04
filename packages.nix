@@ -5,6 +5,7 @@
   zed = import ./pkgs/zed.nix {inherit pkgs inputs;};
   zen = import ./pkgs/zen.nix {inherit pkgs inputs;};
   openbubbles = pkgs.callPackage ./pkgs/openbubbles.nix {};
+  rex = pkgs.callPackage ./pkgs/rex.nix {}; # Rex terminal (DMG; not in nixpkgs or Homebrew)
   # Bookokrat's flake (not in nixpkgs). Its SVG snapshot tests fail in the Nix
   # build sandbox (3 of 104 at 0.3.14), so skip them; the app itself is fine.
   bookokrat = inputs.bookokrat.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
@@ -76,6 +77,7 @@ in {
 
   mac = with pkgs; [
     ghostty-bin
+    rex
     raycast
     espanso
     mos

@@ -1,10 +1,11 @@
-// brave-profile.js PROFILE_DIR PROFILE_NAME: Hyper+1 / Hyper+2 in
-// karabiner.json, the app-toggle.sh of one Brave profile. PROFILE_DIR is the
+// brave-profile.js PROFILE_DIR PROFILE_NAME: Hyper+C / Hyper+Shift+C
+// in karabiner.json, the app-toggle.sh of one Brave profile. PROFILE_DIR is the
 // profile's folder (Default, Profile 1...: the end of Profile Path in
 // brave://version), PROFILE_NAME its name in Brave's profile menu.
 //
-// Hides Brave if a window of this profile is in front, brings that profile's
-// newest window to the front if it has one, and otherwise opens a window in it.
+// Hides Brave (both profiles: hiding is per app) if a window of this profile is
+// in front, brings that profile's newest window to the front if it has one, and
+// otherwise opens a window in it.
 // Brave ends a window's title with " - <profile name>" when there's more than
 // one profile. (The name is an argument because macOS keeps other apps out of
 // Brave's Application Support, where Local State lists the names.)

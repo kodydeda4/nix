@@ -51,11 +51,25 @@
 						]
 					},
 					{
-						"description": "Hyper + 1 → open / focus / hide Brave profile Personal (brave-profile.js)",
+						"description": "Hyper + C → Brave profile Personal, Hyper + Shift + C → ForesightCares: open / focus / hide (brave-profile.js)",
 						"manipulators": [
 							{
 								"from": {
-									"key_code": "1",
+									"key_code": "c",
+									"modifiers": {
+										"mandatory": ["left_command", "left_control", "left_option", "left_shift"]
+									}
+								},
+								"to": [
+									{
+										"shell_command": "osascript -l JavaScript ~/.config/karabiner/brave-profile.js 'Profile 1' ForesightCares"
+									}
+								],
+								"type": "basic"
+							},
+							{
+								"from": {
+									"key_code": "c",
 									"modifiers": {
 										"mandatory": ["left_command", "left_control", "left_option"]
 									}
@@ -63,23 +77,6 @@
 								"to": [
 									{
 										"shell_command": "osascript -l JavaScript ~/.config/karabiner/brave-profile.js Default Personal"
-									}
-								],
-								"type": "basic"
-							}
-						]
-					},
-					{
-						"description": "Hyper + 2 → open / focus / hide Brave profile ForesightCares (brave-profile.js)",
-						"manipulators": [
-							{
-								"from": {
-									"key_code": "2",
-									"modifiers": { "mandatory": ["control", "option", "command"] }
-								},
-								"to": [
-									{
-										"shell_command": "osascript -l JavaScript ~/.config/karabiner/brave-profile.js 'Profile 1' ForesightCares"
 									}
 								],
 								"type": "basic"
@@ -98,21 +95,7 @@
 								},
 								"to": [
 									{
-										"shell_command": "~/.config/karabiner/app-toggle.sh com.mitchellh.ghostty"
-									}
-								],
-								"type": "basic"
-							},
-							{
-								"from": {
-									"key_code": "c",
-									"modifiers": {
-										"mandatory": ["left_command", "left_control", "left_option"]
-									}
-								},
-								"to": [
-									{
-										"shell_command": "~/.config/karabiner/app-toggle.sh com.brave.Browser"
+										"shell_command": "~/.config/karabiner/app-toggle.sh com.superlogical.rex"
 									}
 								],
 								"type": "basic"

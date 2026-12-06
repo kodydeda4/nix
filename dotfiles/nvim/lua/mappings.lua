@@ -213,6 +213,12 @@ map("n", "<leader>tn", function()
   require("configs.zen").toggle_numbers()
 end, { desc = "toggle line numbers" })
 
+-- Space t g: minimalism on / off (configs/zen.lua): no tab bar, bottom bar,
+-- line numbers or tmux status bar, like Hyprland's zen mode 2 (Meh+7)
+map("n", "<leader>tg", function()
+  require("configs.zen").toggle()
+end, { desc = "toggle gui (minimalism)" })
+
 -- Space t b: the background on / off, so the code floats over whatever's
 -- behind Ghostty (Hyprland's zen mode, Meh+6, makes that the dimmed
 -- wallpaper), remembered across restarts (configs/background.lua)

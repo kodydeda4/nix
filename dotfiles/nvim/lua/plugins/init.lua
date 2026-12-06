@@ -375,6 +375,21 @@ return {
     opts = require "configs.conform",
   },
 
+  -- Diagnostics shown inline at the end of the line, wrapped onto more lines
+  -- when the message is too long for the window (instead of cut off at the
+  -- edge). Replaces nvim's own virtual text, turned off in configs/lspconfig.lua.
+  {
+    "rachartier/tiny-inline-diagnostic.nvim",
+    event = "LspAttach",
+    priority = 1000,
+    opts = {
+      options = {
+        overflow = { mode = "wrap" },
+        multilines = { enabled = true }, -- on every line, not just the cursor's
+      },
+    },
+  },
+
   -- These are some examples, uncomment them if you want to see them work!
   {
     "neovim/nvim-lspconfig",

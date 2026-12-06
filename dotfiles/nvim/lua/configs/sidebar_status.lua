@@ -89,6 +89,14 @@ function _G.SidebarDiagnosticClick(severity, _, button)
     end
   end
   vim.diagnostic.config(update)
+  -- inline messages come from tiny-inline-diagnostic, which keeps its own filters:
+  -- change_severities covers only the cursor's line, every other line goes by
+  -- multilines.severity, so set that too (before, since change_severities redraws)
+  local tiny = package.loaded["tiny-inline-diagnostic"]
+  if tiny and tiny.config then
+    tiny.config.options.multilines.severity = #visible < 4 and visible or nil
+    tiny.change_severities(visible)
+  end
   redraw()
 end
 

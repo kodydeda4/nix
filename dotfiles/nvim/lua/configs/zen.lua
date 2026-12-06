@@ -7,6 +7,11 @@
 --
 -- Space t n shows / hides the line numbers (M.toggle_numbers), while it's on
 -- too; turning it off puts them back how they were before it.
+--
+-- It also pads the top of each window by a row (a blank winbar).
+--
+-- Space t g (M.toggle) turns it on / off from nvim itself, tmux's status bar
+-- included, for the Mac (no Hyprland) or on Linux without Meh+7.
 
 local M = {}
 local api = vim.api
@@ -42,11 +47,26 @@ function M.toggle_numbers()
   set_numbers(not numbers)
 end
 
+-- top padding: a blank winbar (one empty row) over every window that isn't a
+-- popup, while minimalism is on
+local PAD = "%#Normal# "
+local function pad(win)
+  if api.nvim_win_get_config(win).relative == "" then
+    vim.wo[win].winbar = M.on and PAD or ""
+  end
+end
+local function pad_all()
+  for _, win in ipairs(api.nvim_list_wins()) do
+    pad(win)
+  end
+end
+
 -- a window remembers each file's old setting and brings it back when that
 -- file shows again (Ctrl+J / Ctrl+K): keep them all the same
 api.nvim_create_autocmd("BufWinEnter", {
   callback = function()
     local win = api.nvim_get_current_win()
+    pad(win)
     if file_win(win) and vim.wo[win].number ~= numbers then
       vim.wo[win].number = numbers
     end
@@ -66,6 +86,7 @@ local function apply()
   else
     set_numbers(numbers_before_zen)
   end
+  pad_all()
   api.nvim_exec_autocmds("User", { pattern = "HyprZen", modeline = false })
 end
 
@@ -76,12 +97,21 @@ end
 local watcher = dir and vim.uv.new_fs_event()
 if watcher then
   watcher:start(dir, {}, function(err, filename)
-    if err or filename ~= name or flag_set() == M.on then
+    local on = flag_set()
+    if err or filename ~= name or on == M.on then
       return
     end
-    M.on = not M.on
+    M.on = on
     vim.schedule(apply)
   end)
+end
+
+function M.toggle()
+  M.on = not M.on
+  apply()
+  if vim.env.TMUX then
+    vim.system { "tmux", "set", "-g", "status", M.on and "off" or "on" }
+  end
 end
 
 return M

@@ -7,9 +7,9 @@ local M = {}
 
 M.base46 = {
 	-- the theme in use right now; it follows macOS light / dark mode (configs/appearance.lua)
-	theme = "xcode_dark",
+	theme = "onedark",
 	-- what light and dark mode use; Space t h saves your pick to the current mode's
-	theme_dark = "xcode_dark",
+	theme_dark = "onedark",
 	theme_light = "xcode_light",
 	-- syntax colors for everything but Swift (the rest of the UI stays the theme
 	-- above; configs/code_syntax.lua)

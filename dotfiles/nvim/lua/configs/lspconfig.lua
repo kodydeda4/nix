@@ -1,4 +1,7 @@
 require("nvchad.configs.lspconfig").defaults()
+-- NvChad turns nvim's virtual text on; tiny-inline-diagnostic draws it instead
+-- (plugins/init.lua), so it has to be off here or the message shows twice
+vim.diagnostic.config { virtual_text = false }
 
 -- sourcekit: Swift (Apple's sourcekit-lsp; with buildServer.json from
 -- xcode-build-server it understands Xcode projects too).

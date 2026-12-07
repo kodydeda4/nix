@@ -79,7 +79,7 @@
                                     "key_code": "t",
                                     "modifiers": { "mandatory": ["left_command", "left_control", "left_option"] }
                                 },
-                                "to": [{ "shell_command": "~/.config/karabiner/app-toggle.sh com.mitchellh.ghostty" }],
+                                "to": [{ "shell_command": "~/.config/karabiner/app-toggle.sh com.superlogical.rex" }],
                                 "type": "basic"
                             },
                             {

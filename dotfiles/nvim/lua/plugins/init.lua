@@ -366,6 +366,8 @@ return {
         workdays_only = false,
       },
       attachments = { folder = "_images" },
+      -- no "N backlinks  N properties  N words  N chars" line under each note
+      footer = { enabled = false },
     },
   },
 

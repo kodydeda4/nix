@@ -72,7 +72,7 @@ alias h="history"
 alias conf="cd ~/Developer/personal/Developer/nix/dotfiles/; nvim ."
 alias notes="cd ~/Developer/personal/Documents/notes/Obsidian/; nvim +'Obsidian today'"
 alias mus="jellyfin-tui"
-alias books="cd ~/Developer/personal/Documents/ebooks/; bookokrat"
+alias books="cd ~/Developer/personal/Documents/notes/ebooks/; bookokrat"
 alias cc="claude"
 alias jj='jira sprint list --current -a"$(jira me)" --columns key,status,summary'
 

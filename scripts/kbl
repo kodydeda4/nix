@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+#=====================================================================================
+# kbl — keyboard backlight (toggle)
+#
+# Mac only. Turns the MacBook keyboard backlight off or back on. There's no
+# public command for it, so this goes through CoreBrightness (the private
+# framework Control Center uses) from JavaScript for Automation.
+#
+# Off also turns off "Adjust keyboard brightness in low light", or the light
+# sensor would turn the backlight back on. On puts back the brightness and that
+# setting as they were before, kept in ~/.local/state/kbl.
+#
+# Usage:
+#   kbl                 toggle the backlight
+#   kbl on              turn it back on
+#   kbl off             turn it off
+#   kbl status          print the brightness (0-1) and whether auto is on
+#=====================================================================================
+
+set -euo pipefail
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/kbl"
+
+# Runs the given JavaScript with `c` (a KeyboardBrightnessClient) and `id` (the
+# built-in keyboard) set up, and prints what it returns.
+kb() {
+	osascript -l JavaScript -e "
+		ObjC.import('Foundation');
+		\$.NSBundle.bundleWithPath('/System/Library/PrivateFrameworks/CoreBrightness.framework').load;
+		const c = \$.NSClassFromString('KeyboardBrightnessClient').alloc.init;
+		const ids = ObjC.deepUnwrap(c.copyKeyboardBacklightIDs) || [];
+		if (!ids.length) throw new Error('no keyboard backlight found');
+		const id = ids[0];
+		$1"
+}
+
+status() {
+	kb "c.brightnessForKeyboard(id) + ' ' + c.isAutoBrightnessEnabledForKeyboard(id)"
+}
+
+off() {
+	read -r level auto < <(status)
+	# save what to restore, unless it's already off (so "off" twice keeps the
+	# brightness from before the first one)
+	if awk "BEGIN { exit !($level > 0) }"; then
+		mkdir -p "$(dirname "$state")"
+		echo "$level $auto" >"$state"
+	fi
+	kb "c.enableAutoBrightnessForKeyboard(false, id); c.setBrightnessForKeyboard(0, id)" >/dev/null
+	echo "Keyboard backlight off."
+}
+
+on() {
+	level=1 auto=true
+	[[ -f "$state" ]] && read -r level auto <"$state"
+	kb "c.setBrightnessForKeyboard($level, id); c.enableAutoBrightnessForKeyboard($auto, id)" >/dev/null
+	rm -f "$state"
+	echo "Keyboard backlight on."
+}
+
+case "${1:-toggle}" in
+toggle)
+	read -r level _ < <(status)
+	if awk "BEGIN { exit !($level > 0) }"; then off; else on; fi
+	;;
+on) on ;;
+off) off ;;
+status) status ;;
+*)
+	echo "usage: kbl [on|off|toggle|status]" >&2
+	exit 1
+	;;
+esac

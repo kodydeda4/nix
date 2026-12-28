@@ -159,6 +159,68 @@ map("n", "<M-S>", function() require("configs.swift_symbols").project() end, { d
 map("n", "<leader>fs", function() require("configs.swift_symbols").project() end, { desc = "find symbol in project" })
 map("n", "<leader>fd", function() require("configs.swift_symbols").file() end, { desc = "find symbol in this file" })
 
+-- Space f e: format every Rust file in the project the current file belongs to
+-- (found by walking up to Cargo.toml, so it works wherever nvim was opened).
+-- Runs the same conform formatters as Space f m / save (configs/conform.lua:
+-- rustfmt with tabs, then dx_rsx for rsx! blocks), so both give identical
+-- results. Files come from git (tracked + untracked, minus ignored like target/).
+map("n", "<leader>fe", function()
+  local root = vim.fs.root(0, "Cargo.toml")
+  if not root then
+    vim.notify("no Cargo.toml above this file", vim.log.levels.ERROR, { title = "format repo" })
+    return
+  end
+  vim.cmd "silent! wall"
+
+  local files = vim.fn.systemlist { "git", "-C", root, "ls-files", "--cached", "--others", "--exclude-standard", "*.rs" }
+  if vim.v.shell_error ~= 0 then
+    files = vim.fn.systemlist { "find", root, "-name", "*.rs", "-not", "-path", "*/target/*" }
+  end
+
+  local conform = require "conform"
+  local changed, failed = 0, {}
+  for _, file in ipairs(files) do
+    local path = file:sub(1, 1) == "/" and file or root .. "/" .. file
+    local open = vim.fn.bufnr(path)
+    -- files open in this nvim are formatted in place; the rest in a throwaway
+    -- scratch buffer (no swap file, so other nvim sessions don't get in the way)
+    local buf = open ~= -1 and vim.api.nvim_buf_is_loaded(open) and open or nil
+    local scratch = not buf
+    local before
+    if scratch then
+      before = vim.fn.readfile(path)
+      buf = vim.api.nvim_create_buf(false, true)
+      vim.api.nvim_buf_set_lines(buf, 0, -1, false, before)
+      vim.api.nvim_buf_set_name(buf, path)
+    end
+    local formatters = { "rustfmt" }
+    if conform.get_formatter_info("dx_rsx", buf).available then
+      table.insert(formatters, "dx_rsx")
+    end
+    local ok, err = pcall(conform.format, { bufnr = buf, formatters = formatters, async = false, timeout_ms = 5000 })
+    if not ok then
+      table.insert(failed, vim.fn.fnamemodify(path, ":~:.") .. ": " .. tostring(err))
+    elseif scratch then
+      local after = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+      if not vim.deep_equal(before, after) then
+        vim.fn.writefile(after, path)
+        changed = changed + 1
+      end
+    elseif vim.bo[buf].modified then
+      vim.api.nvim_buf_call(buf, function() vim.cmd "silent noautocmd write" end)
+      changed = changed + 1
+    end
+    if scratch then
+      vim.api.nvim_buf_delete(buf, { force = true })
+    end
+  end
+
+  if #failed > 0 then
+    vim.notify(table.concat(failed, "\n"), vim.log.levels.ERROR, { title = "format repo" })
+  end
+  vim.notify(("formatted %d of %d files in %s"):format(changed, #files, vim.fn.fnamemodify(root, ":~")), vim.log.levels.INFO)
+end, { desc = "format entire repo" })
+
 -- ⌘⇧Y (Ghostty sends ⌥⇧Y): show / hide a terminal below the editor, like
 -- Xcode's debug area. Works from inside the terminal too, so it hides itself.
 map({ "n", "t" }, "<M-Y>", function()

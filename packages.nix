@@ -11,6 +11,33 @@
   bookokrat = inputs.bookokrat.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
     doCheck = false;
   };
+  # nixpkgs' dx (0.7.10) can't `dx serve` on the Mac, for two reasons:
+  # - The cached aarch64-darwin binary links Homebrew's OpenSSL
+  #   (/opt/homebrew/opt/openssl@3), because openssl-sys prefers that path over
+  #   pkg-config on macOS, so dx dies at launch without brew's openssl@3.
+  #   Pinning Nix's OpenSSL makes it build from source against the store.
+  # - It's built with `no-downloads`, so it runs whatever wasm-bindgen and
+  #   tailwindcss are on PATH, and wasm-bindgen must match each project's
+  #   Cargo.lock exactly. Without the feature, dx fetches the matching versions
+  #   into its own tools dir.
+  # Drop this once nixpkgs links Nix's OpenSSL on darwin.
+  dioxus-cli =
+    if pkgs.stdenv.hostPlatform.isDarwin
+    then
+      pkgs.dioxus-cli.overrideAttrs (old: {
+        buildFeatures = ["disable-telemetry"];
+        cargoBuildFeatures = "disable-telemetry";
+        cargoCheckFeatures = "disable-telemetry";
+        env =
+          (old.env or {})
+          // {
+            OPENSSL_DIR = "${pkgs.lib.getDev pkgs.openssl}";
+            OPENSSL_LIB_DIR = "${pkgs.lib.getLib pkgs.openssl}/lib";
+            OPENSSL_INCLUDE_DIR = "${pkgs.lib.getDev pkgs.openssl}/include";
+          };
+        doCheck = false;
+      })
+    else pkgs.dioxus-cli;
 in {
   # -------------------------------------------------------------------------
   # shared
@@ -34,6 +61,7 @@ in {
     fastfetch
     fd
     firebase-tools
+    flyctl # `fly` command (Fly.io deploys)
     fzf
     gh
     herdr
@@ -124,6 +152,7 @@ in {
     "macs-fan-control"
     "proxy-audio-device"
     "sf-symbols"
+    "tableplus"
     "tailscale-app"
     "zen"
   ];

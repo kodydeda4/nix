@@ -1,4 +1,5 @@
--- Dioxus hook snippets for Rust files: type a hook's full name and pick it in
+-- Dioxus component and hook snippets for Rust files: type a hook's full name
+-- (or "component") and pick it in
 -- the completion menu (Enter) to get a small working example instead of just
 -- the name. Tab / Shift+Tab move between the parts to fill in.
 -- Not autosnippets like the Swift ones (configs/espanso_snippets.lua): those
@@ -7,6 +8,8 @@
 local ls = require "luasnip"
 
 local hooks = {
+  -- a new component: type the name, Tab into the body
+  { "component", '#[component]\npub fn ${1}() -> Element {\n\trsx! { ${2:"Hello World"} }\n}' },
   -- state: let mut count = use_signal(|| 0); then count() / count += 1
   { "use_signal", "use_signal(|| ${1:0})" },
   -- derived value, recomputed when the signals it reads change

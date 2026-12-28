@@ -51,7 +51,7 @@
                         ]
                     },
                     {
-                        "description": "Hyper + C → Brave profile Personal, Hyper + Shift + C → ForesightCares: open / focus / hide (brave-profile.js)",
+                        "description": "Hyper + C → Zen (app-toggle.sh), Hyper + Shift + C → Brave profile ForesightCares (brave-profile.js): open / focus / hide",
                         "manipulators": [
                             {
                                 "from": {
@@ -66,7 +66,7 @@
                                     "key_code": "c",
                                     "modifiers": { "mandatory": ["left_command", "left_control", "left_option"] }
                                 },
-                                "to": [{ "shell_command": "osascript -l JavaScript ~/.config/karabiner/brave-profile.js Default Personal" }],
+                                "to": [{ "shell_command": "~/.config/karabiner/app-toggle.sh app.zen-browser.zen" }],
                                 "type": "basic"
                             }
                         ]

@@ -161,6 +161,14 @@
                                 },
                                 "to": [{ "shell_command": "~/.config/karabiner/app-toggle.sh com.apple.mail" }],
                                 "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "i",
+                                    "modifiers": { "mandatory": ["left_command", "left_control", "left_option"] }
+                                },
+                                "to": [{ "shell_command": "~/.config/karabiner/app-toggle.sh com.apple.SFSymbols" }],
+                                "type": "basic"
                             }
                         ]
                     },

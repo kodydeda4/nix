@@ -131,6 +131,7 @@ in {
     "Final Cut Pro" = 424389933;
     "Logic Pro" = 634148309;
     "Magnet" = 441258766;
+    "Numbers" = 361304891;
     "TestFlight" = 899247664;
     "Xcode" = 497799835;
   };
@@ -152,6 +153,7 @@ in {
     "macs-fan-control"
     "proxy-audio-device"
     "sf-symbols"
+    "soulseek" # SoulseekQt (removed from nixpkgs)
     "tableplus"
     "tailscale-app"
     "zen"
